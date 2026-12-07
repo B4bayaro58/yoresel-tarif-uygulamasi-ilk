@@ -59,7 +59,11 @@ interface RecipeDetailClientProps {
 export default function RecipeDetailClient({ initialRecipe, intro }: RecipeDetailClientProps) {
   const params = useParams()
   const router = useRouter()
-  const id = params?.id as string
+  // useParams kodlanmış değeri döndürür ("edirne-gulla%C3%A7"); Türkçe karakterli
+  // statik id'lerin bulunabilmesi için çözülmeli.
+  const rawId = (params?.id as string) ?? ''
+  let id = rawId
+  try { id = decodeURIComponent(rawId) } catch { /* bozuk kodlama: olduğu gibi kullan */ }
   const { t, favorites, toggleFavorite, addToShoppingList } = useApp()
 
   const [recipe, setRecipe] = useState<Recipe | null>(initialRecipe ?? null)

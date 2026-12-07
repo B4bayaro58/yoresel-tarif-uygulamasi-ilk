@@ -74,8 +74,14 @@ function introFor(recipe: Recipe): string | null {
   return getRecipeIntro(String(recipe.id)) || getRecipeIntro(String((recipe as any).overridesStaticId ?? ''))
 }
 
+// Next.js Türkçe karakterli segmenti kodlanmış verebiliyor ("edirne-gulla%C3%A7");
+// statik id'lerle eşleşmesi için çözülür. Zaten çözülmüşse değişmez.
+function decodeId(raw: string): string {
+  try { return decodeURIComponent(raw) } catch { return raw }
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
-  const { id } = await params
+  const id = decodeId((await params).id)
   const recipe = await fetchRecipe(id)
 
   if (!recipe || isHidden(recipe)) {
@@ -106,7 +112,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 }
 
 export default async function RecipeDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const { id } = await params
+  const id = decodeId((await params).id)
   const recipe = await fetchRecipe(id)
   if (recipe && isHidden(recipe)) notFound()
 
