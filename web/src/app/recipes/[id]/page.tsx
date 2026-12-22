@@ -6,6 +6,7 @@ import { db } from '@/config/firebase'
 import { Recipe } from '@/types'
 import { getOverrideRecipe } from '@/lib/overridePhoto'
 import { buildRecipeJsonLd } from '@/lib/recipeJsonLd'
+import { jsonLdHtml } from '@/lib/jsonLd'
 import RecipeDetailClient from './RecipeDetailClient'
 // @ts-ignore
 import { getRecipeIntro } from '@shared/recipeIntros'
@@ -122,7 +123,7 @@ export default async function RecipeDetailPage({ params }: { params: Promise<{ i
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(buildRecipeJsonLd(recipe)) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdHtml(buildRecipeJsonLd(recipe)) }}
         />
       )}
       <RecipeDetailClient initialRecipe={recipe ?? null} intro={recipe ? introFor(recipe) : null} />

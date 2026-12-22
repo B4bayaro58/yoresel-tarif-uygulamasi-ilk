@@ -8,6 +8,7 @@ import { isPreOptimized } from '@/lib/image'
 import BlogStaticContent, { blogPlainText } from '@/components/blog/BlogStaticContent'
 import BlogViewTracker from '@/components/blog/BlogViewTracker'
 import ShareButtons from '@/components/ShareButtons'
+import { jsonLdHtml } from '@/lib/jsonLd'
 
 // Sunucuda üretiliyor -- yazının tam metni HTML'de hazır gelir (eskiden
 // client'ta yükleniyordu, arama motorları boş sayfa görüyordu).
@@ -54,7 +55,7 @@ export default async function BlogDetailPage({ params }: Props) {
 
   return (
     <div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\u003c') }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
       <BlogViewTracker postId={post.id} />
       <div className="relative overflow-hidden" style={{ minHeight: '320px' }}>
         {post.coverPhoto && (

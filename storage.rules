@@ -2,6 +2,17 @@ rules_version = '2';
 
 service firebase.storage {
   match /b/{bucket}/o {
+    // Yalnızca gerçek görsel türleri (SVG gibi script taşıyabilen türler hariç)
+    // ve yalnızca yeni dosya. Storage'da `create` tek başına üzerine yazmayı
+    // ENGELLEMEZ (dosya içeriği her yazıldığında create çalışır, update yalnızca
+    // metadata içindir); var olan dosyayı koruyan şey `resource == null`.
+    function isImageUpload() {
+      return request.auth != null
+        && resource == null
+        && request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType in ['image/jpeg', 'image/png', 'image/webp'];
+    }
+
     // Blog kapak fotoğrafları — giriş yapmış kullanıcılar yükleyebilir, herkes
     // okuyabilir (recipes/review-photos ile aynı model). Asıl admin sınırı
     // firestore.rules'daki blogPosts.write: isAdmin() kuralında; buradaki
@@ -12,11 +23,13 @@ service firebase.storage {
     // girip izni onaylamak gerekiyor) — o yüzden isAdmin() her zaman false
     // dönüp yüklemeyi engelliyordu. Etkinleştirilirse admin kontrolüne
     // geri dönülebilir.
+    // Var olan bir dosyanın üzerine yazılamaz (isImageUpload). Uygulama her
+    // yüklemede `blog/{Date.now()}.jpg` gibi yeni bir ad kullandığı için
+    // üzerine yazmaya hiç ihtiyacı yok; eskiden `write` izni giriş yapmış
+    // herkesin yayındaki blog görsellerini değiştirmesine izin veriyordu.
     match /blog/{fileName} {
       allow read: if true;
-      allow write: if request.auth != null
-                   && request.resource.size < 5 * 1024 * 1024
-                   && request.resource.contentType.matches('image/.*');
+      allow create: if isImageUpload();
     }
 
     // Tarif fotoğrafları — giriş yapmış kullanıcılar yükleyebilir, herkes okuyabilir.
@@ -28,9 +41,7 @@ service firebase.storage {
     // hatayı yutuyor).
     match /recipes/{fileName} {
       allow read: if true;
-      allow create: if request.auth != null
-                   && request.resource.size < 5 * 1024 * 1024
-                   && request.resource.contentType.matches('image/.*');
+      allow create: if isImageUpload();
       allow delete: if request.auth != null
                     && resource.metadata.ownerUid == request.auth.uid;
     }
@@ -38,12 +49,11 @@ service firebase.storage {
     // Tarif kartı küçük görselleri (480x320) — web admin panelindeki foto
     // yükleme akışı hem tam boy hem de bu thumb'ı yazıyor; bu kural eksikti
     // ve thumb yüklemesi deny-all'a düşüp tüm yüklemeyi (Promise.all) başarısız
-    // kılıyordu.
+    // kılıyordu. Üzerine yazma kapalı (bkz. blog/ açıklaması): adlar zaman damgalı,
+    // yayındaki küçük görsellerin üzerine yazılamaz.
     match /recipes-thumb/{fileName} {
       allow read: if true;
-      allow write: if request.auth != null
-                   && request.resource.size < 5 * 1024 * 1024
-                   && request.resource.contentType.matches('image/.*');
+      allow create: if isImageUpload();
     }
 
     // Yorum fotoğrafları (eski) — herkes okuyabilir. Dosya adı `{uid}_{timestamp}.jpg`

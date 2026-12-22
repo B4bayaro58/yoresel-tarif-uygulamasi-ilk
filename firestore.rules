@@ -28,7 +28,10 @@ service cloud.firestore {
 
     // Users collection
     match /users/{userId} {
-      allow read: if isAuth();
+      // Profiller e-posta içerir (KVKK): yalnızca sahibi ve admin okuyabilir.
+      // Uygulama başka kullanıcıların profilini yalnızca admin ekranlarında
+      // (PendingRecipesScreen, admin/pending, admin/users) okuyor.
+      allow read: if isOwner(userId) || isAdmin();
       // A user creating/editing their OWN doc must not be able to grant themselves
       // admin or clear their own block — those fields may only change via isAdmin()
       // (ManageUsersScreen.js / admin/users web page), otherwise `isOwner(userId)`
@@ -44,6 +47,24 @@ service cloud.firestore {
       // Owners may delete their own doc -- in-app account deletion
       // (AuthContext.js deleteAccount) needs it; store policies require it.
       allow delete: if isOwner(userId) || isAdmin();
+    }
+
+    // A reviewer leaving a new score bumps the recipe's aggregate rating/reviewCount
+    // (ReviewsSection.js / .tsx): only these two fields, reviewCount by exactly +1,
+    // and the new average must be one a single 1-5 star vote could produce from the
+    // current average — (old*n + 1)/(n+1) .. (old*n + 5)/(n+1). The 0.1 slack covers
+    // the client rounding averages to one decimal. Without this bound any signed-in
+    // user could set a recipe's rating to any value in one write.
+    function isRatingBump() {
+      let n = resource.data.get('reviewCount', 0);
+      let old = resource.data.get('rating', 0);
+      let next = request.resource.data.rating;
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'reviewCount'])
+        && request.resource.data.reviewCount == n + 1
+        && next is number
+        && next >= 0 && next <= 5
+        && next >= (old * n + 1.0) / (n + 1.0) - 0.1
+        && next <= (old * n + 5.0) / (n + 1.0) + 0.1;
     }
 
     // Recipes collection
@@ -65,26 +86,26 @@ service cloud.firestore {
         || isAdmin()
         || (isAuth() && resource.data.submittedBy == request.auth.uid);
       // Only admins may create a recipe that's immediately live (published/approved/
-      // draft/inactive) — everyone else's submission is forced into the pending-review
-      // queue (web tarif-oner, mobile AddRecipeScreen) so a client can't self-publish
-      // by writing straight to Firestore and skipping admin approval.
-      allow create: if isAuth() && (
-        isAdmin() || request.resource.data.status == 'pending'
+      // draft/inactive) or an override of a static recipe (overridesStaticId).
+      // Everyone else's submission (web tarif-oner, mobile AddRecipeScreen) is forced
+      // into the pending-review queue, under their own uid, with no rating — so a
+      // client can't self-publish, hide/hijack a static recipe or seed a fake score
+      // by writing straight to Firestore.
+      allow create: if isAdmin() || (
+        isAuth()
+        && request.resource.data.status == 'pending'
+        && request.resource.data.submittedBy == request.auth.uid
+        && !('overridesStaticId' in request.resource.data)
+        && request.resource.data.get('rating', 0) == 0
+        && request.resource.data.get('reviewCount', 0) == 0
       );
-      allow update: if isAuth() && (
-        resource.data.submittedBy == request.auth.uid || isAdmin()
-        ||
-        // Any authenticated user leaving a review bumps the recipe's aggregate
-        // rating/reviewCount (ReviewsSection.js / .tsx) — without this branch
-        // that write 403s for anyone but the original submitter/admin, since
-        // most reviewers aren't the recipe's submitter. Mirrors the review
-        // reportCount pattern below: only these two fields, reviewCount by
-        // exactly +1, rating in valid range.
-        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rating', 'reviewCount'])
-          && request.resource.data.reviewCount == resource.data.get('reviewCount', 0) + 1
-          && request.resource.data.rating is number
-          && request.resource.data.rating >= 0 && request.resource.data.rating <= 5)
-      );
+      // Only admins edit recipes (ManageRecipesScreen, web admin/recipes). Submitters
+      // used to be allowed to update their own doc with no field limits, which let
+      // them flip status to 'published' or set overridesStaticId after creation and
+      // bypass moderation; no client edits its own submission, so that branch is gone.
+      // The only non-admin write left is a reviewer bumping the aggregate rating.
+      allow update: if isAdmin() || (isAuth() && isRatingBump());
+
       // Submitters may delete their own recipes -- account deletion removes
       // everything the user submitted (AuthContext.js deleteAccount).
       allow delete: if isAdmin() || (isAuth() && resource.data.submittedBy == request.auth.uid);
@@ -116,10 +137,12 @@ service cloud.firestore {
       );
     }
 
-    // Favorites collection
+    // Favorites collection — eski; favoriler artık users/{uid}.favorites alanında.
+    // Uygulama bu koleksiyonu yalnızca admin istatistiklerinde sayıyor
+    // (statsService.js), kimse yazmıyor.
     match /favorites/{docId} {
-      allow read: if isAuth();
-      allow write: if isAuth();
+      allow read: if isAdmin();
+      allow write: if false;
     }
 
     // Settings collection (daily menu etc.) — read by everyone, write by admin only
