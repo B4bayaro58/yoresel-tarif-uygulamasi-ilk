@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { Recipe } from '@/types'
 import { getPublicRecipes } from '@/lib/publicRecipes'
+import { canonicalRecipePath } from '@/lib/recipePath'
 
 // Tüm tariflerin bölge bölge dizini. Footer'daki "Tarifler" bağlantısı
 // eskiden 404'e gidiyordu; bu sayfa hem o boşluğu kapatıyor hem de arama
@@ -45,7 +46,7 @@ function RecipeLinks({ recipes }: { recipes: Recipe[] }) {
     <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
       {[...recipes].sort((a, b) => trSort(a.name, b.name)).map((r) => (
         <li key={r.id}>
-          <Link href={`/recipes/${r.id}`} className="text-sm hover:underline" style={{ color: 'var(--text)' }}>
+          <Link href={canonicalRecipePath(r)} className="text-sm hover:underline" style={{ color: 'var(--text)' }}>
             {r.name}
           </Link>
         </li>

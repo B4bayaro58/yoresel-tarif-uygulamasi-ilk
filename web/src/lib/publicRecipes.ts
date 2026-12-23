@@ -36,6 +36,6 @@ export async function getPublicRecipes(): Promise<Recipe[]> {
   firestoreRecipes
     .filter((r) => PUBLIC_STATUSES.includes(r.status))
     // Liste sayfası yalnız ad/ülke/şehir kullanıyor; Timestamp gibi alanları taşımaya gerek yok
-    .forEach((r) => all.set(r.id, { id: r.id, name: r.name, country: r.country, city: r.city, continent: r.continent } as Recipe))
+    .forEach((r) => all.set(r.id, { id: r.id, name: r.name, country: r.country, city: r.city, continent: r.continent, overridesStaticId: r.overridesStaticId } as unknown as Recipe))
   return Array.from(all.values()).filter((r) => r.name)
 }

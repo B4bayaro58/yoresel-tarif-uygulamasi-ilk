@@ -5,6 +5,7 @@ import { doc, getDoc, Timestamp } from 'firebase/firestore'
 import { db } from '@/config/firebase'
 import { Recipe } from '@/types'
 import { getOverrideRecipe } from '@/lib/overridePhoto'
+import { canonicalRecipePath } from '@/lib/recipePath'
 import { buildRecipeJsonLd } from '@/lib/recipeJsonLd'
 import { jsonLdHtml } from '@/lib/jsonLd'
 import RecipeDetailClient from './RecipeDetailClient'
@@ -97,7 +98,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `${recipe.name} Tarifi — Yöresel Tarif`,
     description,
-    alternates: { canonical: `/recipes/${id}` },
+    alternates: { canonical: canonicalRecipePath(recipe) },
     // Tanıtım yazısı olmayan tarif sayfası yalnızca malzeme+adım (~150-250
     // kelime); AdSense "düşük değerli içerik" reddinde (2026-11) bu ince
     // sayfaların çokluğu sebep görüldü. Sayfa ziyaretçiye açık kalır, Google

@@ -1,4 +1,5 @@
 import { Recipe } from '@/types'
+import { canonicalRecipePath } from '@/lib/recipePath'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://yoreseltarif.com'
 const SITE_NAME = 'Yöresel Tarif'
@@ -19,7 +20,7 @@ function toIsoDuration(minutes: number | undefined): string | undefined {
 // zengin sonuç kaybı) riski taşıyor. Gerçek bir `Reviews` koleksiyonundan
 // toplanan bir ratingCount elde edilirse o zaman eklenmeli.
 export function buildRecipeJsonLd(recipe: Recipe) {
-  const url = `${SITE_URL}/recipes/${encodeURIComponent(String(recipe.id))}`
+  const url = `${SITE_URL}${canonicalRecipePath(recipe)}`
 
   return {
     '@context': 'https://schema.org',
