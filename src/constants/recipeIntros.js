@@ -1288,6 +1288,146 @@ Dövme buğday ve etin uzun pişirme sonunda birbirine karışmasıyla ortaya ç
 
 Püf noktası: Buğdayı bir gece önceden ıslatın ve pişirirken suyunu eksik etmeyin, gerekirse sıcak su ekleyin. Eti tamamen yumuşayıp liflerine ayrılana kadar pişirin. Dövme aşamasında sabırlı olun; keşkek tek parça gibi görünene dek devam edin. Tereyağını servis anında kızdırıp gezdirin.`,
   },
+  'usak-tarhana-corbasi': {
+    tr: `Uşak tarhanası, mayalanma süresiyle öne çıkan, coğrafi işaretli bir tarhana. Birçok yörede hamur bir hafta bekletilirken Uşak'ta en az 21 gün mayalanır; ardından bez üzerinde, güneşte değil gölgede kurutulur.
+
+Un, tam yağlı yoğurt, kırmızı biber, soğan, domates ve naneyle yoğrulan hamurda biber oranı yüksektir. Çorbanın kırmızıya çalan rengi, ekşimsi kokusu ve iştah açan tadı buradan gelir.
+
+Püf noktası: Tarhanayı mutlaka soğuk suda ıslatıp ezin; sıcak suya doğrudan atılan tarhana topaklanır. Tencereye ekledikten sonra kaynayana kadar karıştırmayı bırakmayın. Tarhananın kendisi baharatlı ve tuzlu olduğu için salçayı ölçülü kullanın, tuzu en son tadarak ekleyin. Servis ederken konan bir kaşık yoğurt acılığı dengeler.`,
+  },
+  'izmir-tarhana-corbasi': {
+    tr: `Ege usulü tarhana çorbası, tereyağı yerine zeytinyağıyla pişen, domatesi ve kırmızı biberi bol bir çorba. Koyu turuncu rengiyle yoğurdu ağır basan açık renkli tarhanalardan ilk bakışta ayrılır.
+
+Zeytinyağı çorbayı hafifletir ve domatesin tadını öne çıkarır. Sarımsak ile kuru nane de Ege mutfağının diğer sebze yemeklerinden tanıdık gelen kokuyu tamamlar. Yanında köy ekmeğiyle tek başına akşam yemeği olabilir.
+
+Püf noktası: Sarımsağı zeytinyağında yalnızca kokusu çıkana kadar çevirin; kahverengileşirse çorbaya acılık verir. Tarhanayı önceden ıslatıp ince bir akışla ekleyin. Servis sırasında gezdireceğiniz zeytinyağını ısıtmayın, çiğ olarak dökün; meyvemsi aroması sıcak çorbanın üzerinde daha iyi hissedilir.`,
+  },
+  'kirklareli-tarhana-corbasi': {
+    tr: `Trakya usulü tarhana çorbası, bu tarifte yoğurt oranı yüksek, açık renkli bir tarhanayla hazırlanıyor. Tadı domatesli tarhanalara göre daha ekşi, dokusu daha kremsidir.
+
+Tarhana, yazın bol olan yoğurdu ve sebzeyi kışa taşımanın bir yolu. Bu yüzden Trakya'da da her evin ölçüsü farklıdır; kimi biberi artırır, kimi hamuru daha uzun ekşitir. Üzerine gezdirilen kızgın tereyağı, ekşi çorbayı yumuşatır.
+
+Püf noktası: Islattığınız tarhanayı çırpma teliyle pürüzsüz hâle getirmeden tencereye almayın. Çorba beklerken koyulaşır, bu yüzden ocaktan istediğinizden biraz daha akışkan bir kıvamda alın. Ertesi gün ısıtırken sıcak su ekleyip çırpın. Pul biberi tereyağına ocağı kapattıktan sonra ekleyin ki yanmasın.`,
+  },
+  'karabuk-kapuska': {
+    tr: `Kapuska, adını Slav dillerinde lahana anlamına gelen "kapusta" sözcüğünden alan, soğuk günlerin tek tencerelik yemeği. Karabük usulü bu tarifte ince kıyılmış beyaz lahana, kıyma ve bir avuç pirinçle birlikte pişiyor.
+
+Lahana tencereye ilk girdiğinde çok görünür ama ısındıkça hacmi yarıya iner. Yavaş piştikçe tatlanır, kıymanın suyunu ve salçayı içine çeker. Pirinç ise yemeğin suyunu toplayıp onu doyurucu bir öğüne dönüştürür.
+
+Püf noktası: Lahanayı baştan suya boğmayın; önce kendi suyunu salıp yumuşaması lezzeti toplar. Kalın damarları ayıklayın, geç pişerler. Pirinci ekledikten sonra yemeği fazla karıştırmayın, yoksa lapa olur. Kapuska dinlendikçe güzelleşir; ertesi gün ısıtıldığında çoğu kişi ilk günkünden daha lezzetli bulur.`,
+  },
+  'trabzon-hamsili-pilav': {
+    tr: `Trabzon usulü hamsili pilav, fındıklı ve üzümlü çeşitlerin aksine sade bir iç pilavla hazırlanıyor. Bol dereotu, maydanoz ve karabiber dışında balığın tadını bastıracak bir şey yok.
+
+Hamsiler mısır ununa bulanıp kabın tabanına ve kenarlarına dizilir, içi yarı pişmiş pilavla doldurulur ve üstü yine hamsiyle kapatılır. Fırından çıkıp ters çevrildiğinde ortaya altın renkli, balıktan bir kubbe çıkar.
+
+Püf noktası: Hamsileri kılçığından ayırıp sırt kısmı kaba gelecek şekilde, araları açık kalmadan dizin; boşluk kalırsa pilav dışarı taşar. Pirinci ocakta yarı pişmiş bırakın, kalanını fırında balığın suyuyla tamamlar. Son beş dakikayı ızgarada geçirmek üstünü çıtırlaştırır. Ters çevirmeden önce birkaç dakika dinlendirin.`,
+  },
+  'canakkale-hamsi-bugulama': {
+    tr: `Hamsi buğulama, balığı kızartmadan, kendi buharında pişiren hafif bir Karadeniz yemeği. Tencerenin dibine soğan, üzerine hamsi, en üste de domates ve biber dizilir; gerisini kapağın altında toplanan buhar halleder.
+
+Tava hamsisinin çıtırlığını sevenler için bile iyi bir değişikliktir. Balık yumuşak kalır, ev kızartma kokmaz ve tencerenin dibinde ekmek banılacak limonlu, zeytinyağlı bir su birikir.
+
+Püf noktası: Geniş ve yayvan bir tencere kullanın; hamsiler üst üste çok kat olursa alttakiler ezilir. Ayrıca su eklemeyin, domates ve soğanın suyu yeter. Pişerken kaşıkla karıştırmayın, gerekirse tencereyi hafifçe sallayın. Taze otları ocağı kapattıktan sonra serpin ki rengi ve kokusu kalsın.`,
+  },
+  'zonguldak-hamsi-corbasi': {
+    tr: `Hamsi çorbası, Karadeniz'in iki temel malzemesini, hamsi ile mısır ununu aynı tencerede buluşturuyor. Zonguldak usulü bu tarifte mısır unu çorbaya hafif bir kıvam, limon ve taze otlar ise ferahlık veriyor.
+
+Balık çorbası deyince akla uzun kaynayan sular gelir; hamside durum tersidir. Küçük ve ince etli olduğu için dakikalar içinde pişer. Hazırlığıyla birlikte hafta içi akşamlarına yetişecek bir yemektir.
+
+Püf noktası: Mısır ununu mutlaka soğuk suda açıp öyle ekleyin, kaynar suya atılan un topaklanır. Hamsileri kılçıksız kullanın ve en son katın; 8-10 dakikadan fazla pişerse dağılır. Limonu ocağı kapatmaya yakın sıkın. Yanına mısır ekmeği, isterseniz biraz da pul biber yakışır.`,
+  },
+  'trabzon-hamsili-ekmek': {
+    tr: `Hamsili ekmek, mısır unu hamuruyla hamsiyi aynı lokmada buluşturan bir Karadeniz klasiği. Hamurun arasına hamsi, soğan ve dereotu konur; sacda iki yüzü çevrilerek pişirilir.
+
+Doğu Karadeniz'de farklı biçimleri vardır. Kimi yerde hamsi doğranıp hamura karıştırılır, kimi yerde bu tarifteki gibi iki kat arasına dizilir. Artvin'in Hopa ilçesindeki hamsili ekmek coğrafi işaretle tescillidir.
+
+Püf noktası: Mısır unu buğday unu gibi uzayan bir hamur yapmaz; bu yüzden açmak yerine elinizi ıslatarak bastırıp yayın. Hamsileri iyice kurulayın, sulu balık hamuru ıslatıp dağıtır. Ateşi kısık tutun, hızlı pişen ekmeğin dışı yanar, içi çiğ kalır. Çevirirken bir tabaktan ya da kapaktan yardım alın.`,
+  },
+  'diyarbakir-kaburga-dolmasi': {
+    tr: `Kaburga dolması, Diyarbakır'ın düğün, bayram ve kalabalık misafir sofralarında öne çıkan yemeği. Kuzu kaburganın eti ile kemiği arasında bir cep açılır, içi baharatlı pilavla doldurulup dikilir ve kısık ateşte yavaş yavaş pişirilir.
+
+İç pilavda badem ve üzüm, tarçın ve yenibaharla buluşur. Pirinç pişerken kaburganın suyunu ve yağını çeker; et ise kemikten kolayca ayrılacak kadar yumuşar. Sofraya bütün getirilip herkesin önünde açılması da gösterisinin parçasıdır.
+
+Püf noktası: Cebi kasabınıza açtırın, evde yırtma riski yüksektir. İçini en fazla dörtte üç doldurun; pirinç şişince dikiş patlayabilir. Önce ocakta kısık ateşte pişirin, fırını yalnızca son dakikalarda kızartmak için kullanın. Kestikten sonra suyu akmasın diye on dakika dinlendirin.`,
+  },
+  'urfa-bostana': {
+    tr: `Bostana, Şanlıurfa'da kebabın ve lahmacunun yanına gelen, nar ekşili ve isotlu sulu bir salata. "Şanlıurfa Bostanası" adıyla 2022'de coğrafi işaret aldı.
+
+Onu çoban salatasından ayıran şey kıvamıdır. Geleneksel hâlinde sebzeler çok ince kıyılır, neredeyse ezilir ve kendi suyunu salar; ortaya kaşıkla yenen, serin ve ekşi bir salata çıkar. Bu tarifte sebzeler daha iri bırakılıyor, siz sulu olanını seviyorsanız daha ince kıyabilirsiniz.
+
+Püf noktası: Olgun ve sulu domates seçin, bostananın suyu ondan gelir. Nar ekşisinin gerçek olmasına dikkat edin; "nar ekşili sos" yazan ürünler şekerlidir. Tuzu servise yakın ekleyin. Hazırladıktan sonra beş on dakika buzdolabında bekletmek tatların birbirine geçmesine yeter.`,
+  },
+  'van-otlu-peynir': {
+    tr: `Van otlu peyniri, dağlardan ilkbaharda toplanan yabani otlarla yapılan, coğrafi işaretli bir peynir. Tescili Van ile birlikte Hakkari'yi de kapsar, çünkü kullanılan otların birçoğu iki ilde de yetişir.
+
+Kokusunu asıl belirleyen, yörede sirmo denen yabani sarımsaktır; mendo ve heliz gibi otlar da kullanılır. Van kahvaltısında ince dilimlenip tandır ekmeğiyle yenir. Evde yapacağınız peynir yöredekiyle aynı olmaz, ama taze sarımsak yaprağı ve dereotuyla benzer bir ferahlık yakalayabilirsiniz.
+
+Püf noktası: Evde pastörize süt kullanın. Çiğ sütle yapılan ve kısa süre bekletilen peynir, brusella gibi hastalıklar taşıyabilir. Otları tanımıyorsanız doğadan toplamayın, güvendiğiniz satıcıdan alın. Peynir çok tuzlu olursa yemeden önce ılık suda bekletin.`,
+  },
+  'edirne-papaz-yahnisi': {
+    tr: `Papaz yahnisi, bütün arpacık soğanların etle birlikte ağır ağır piştiği, Trakya'da sevilen bir yahni. Edirne'nin yanı sıra Kırklareli'nde de yapılır; Bilecik'in papaz yahnisi ise coğrafi işaretlidir.
+
+Yemeğin karakteri ekşi ile tatlının dengesinden gelir. Sirke ya da şarap ekşiliği, uzun pişen soğanlar tatlılığı verir; karanfil, tarçın ve defne de arkadan gelen sıcak bir koku katar. Adıyla ilgili pek çok hikâye anlatılır, ama hangisinin doğru olduğu bilinmiyor.
+
+Püf noktası: Soğanları soymadan önce birkaç dakika sıcak suda bekletin, kabukları kolay çıkar ve soğan bütün kalır. Eti az az mühürleyin; tencereyi doldurursanız kızarmak yerine haşlanır. Şarap yerine sirke kullanıyorsanız 3 yemek kaşığını geçmeyin, eksilen sıvıyı et suyuyla tamamlayın.`,
+  },
+  'trabzon-laz-boregi': {
+    tr: `Laz böreği, adı börek olsa da aslında bir tatlı. İnce yufka katlarının arasına muhallebi konur, tereyağıyla fırınlanır; Trabzon, Rize ve Artvin kıyılarının en bilinen tatlılarındandır.
+
+Yöreden yöreye değişir. Birçok yerde üzerine şerbet dökülür, coğrafi işaretli Hopa Laz böreği ise şerbetsiz ve soğuk yenir. Geleneksel muhallebinin şaşırtan malzemesi karabiberdir; tatlının içinde hafif bir sıcaklık bırakır. Bu tarif şerbetsiz, denemek isterseniz muhallebiye bir tutam karabiber ekleyebilirsiniz.
+
+Püf noktası: Muhallebiyi koyu pişirin, akışkan kalırsa yufkaları ıslatır ve dilimlenmez. Tamamen soğumadan yufkaya yaymayın. Her katı tereyağıyla yağlayın ki kat kat ayrılsın. Kesmek için ılımasını bekleyin; sıcakken kesilen börekten muhallebi akar.`,
+  },
+  'kilis-katmer': {
+    tr: `Kilis katmeri, kâğıt gibi açılmış hamurun içine kaymak ve Antep fıstığı konarak yapılan, coğrafi işaretli bir tatlı. Komşu Gaziantep'te katmer daha çok kahvaltıda yenirken Kilis'te tatlı olarak sofraya gelir.
+
+İki şehrin katmeri birbirine benzer, ama hamurun açılışı ve içinin dengesi ustadan ustaya değişir. Ortak olan şey, katmerin beklemeye gelmemesidir. Dışı çıtırken, içindeki kaymak daha yeni erimişken yenmelidir.
+
+Püf noktası: Hamuru yumuşak yoğurup iyice dinlendirin; dinlenmeyen hamur açılırken yırtılır. Açarken un yerine yağ kullanmak daha ince bir yufka verir. Kaymağı kenarlara kadar sürmeyin, pişerken taşar. Şekeri ölçülü tutun ki fıstığın tadı kaybolmasın. Tavayı orta ateşte tutup katmeri pişer pişmez servis edin.`,
+  },
+  'izmir-kabak-mucveri': {
+    tr: `Kabak mücveri, rendelenmiş kabağı peynir ve bol taze otla buluşturan, yaz sofralarının en kolay yemeklerinden biri. Bu tarifte dereotu ile naneye beyaz peynir eşlik ediyor.
+
+Sıcakken ana yemek, soğukken meze olur; ertesi gün ekmek arasında da güzeldir. Yanındaki sarımsaklı yoğurt kızartmanın ağırlığını alır. Kabağın yanına havuç rendesi ya da taze soğan ekleyerek dolapta kalan sebzeleri de değerlendirebilirsiniz.
+
+Püf noktası: Mücverin başarısı kabağın suyunu sıkmakta. Tuzlayıp 15 dakika bekletin, sonra avucunuzla iyice sıkın; sulu harç daha çok un ister ve mücver hamur olur. Harcı hazırlar hazırlamaz pişirin, bekledikçe yeniden sulanır. Peynir tuzlu olduğu için ek tuzu tadına bakarak verin.`,
+  },
+  'gaziantep-sutlu-nuriye': {
+    tr: `Sütlü Nuriye, baklavanın sütle hafifletilmiş, fındıklı akrabası. Şerbetinde süt bulunduğu için rengi daha açık, dokusu daha yumuşaktır ve klasik baklava kadar ağır gelmez.
+
+En çok anlatılan hikâyeye göre 1980 darbesinden sonra baklava fiyatları yüksek bulununca, ustalar fıstık yerine fındık, şerbetin yerine de sütlü şerbet kullanarak daha ucuz bir tatlı yaptı. Kökenini daha eskiye götüren ve Diyarbakır'a bağlayan anlatılar da var; kesin olan, bugün Türkiye'nin her yerindeki tatlıcılarda satıldığı.
+
+Püf noktası: Yufkaların arasını iyi yağlayın, yoksa sütü çekince hamur gibi olur. Tatlıyı fırına girmeden dilimleyin ki süt ve şerbet her yere eşit dağılsın. Sütü ılık, şerbeti soğutulmuş olarak dökün. Sütlü olduğu için buzdolabında saklayın ve iki üç gün içinde bitirin.`,
+  },
+  'izmir-zeytinyagli-enginar': {
+    tr: `Zeytinyağlı enginar, Ege'de baharın geldiğini haber veren yemeklerden biri. Enginar çanakları havuç, patates ve bezelyeyle birlikte kısık ateşte pişer, ılık ya da soğuk servis edilir.
+
+İzmir ve çevresi, enginarın en çok yetiştirildiği yerlerin başında gelir; Urla'da her bahar enginar adına bir festival düzenlenir. Taze enginar mevsimi kısadır, ama yılın geri kalanında dondurulmuş çanaklarla da güzel sonuç alırsınız.
+
+Püf noktası: Temizlenen enginar havayla temas edince hızla kararır, ayıkladığınız her çanağı hemen limonlu suya atın. Suyu az tutun; sebzeler yüzmemeli, buharla pişmelidir. Bir çay kaşığı şeker enginarın hafif burukluğunu dengeler. Tencerede kendi suyunda soğutun, dereotunu ve son zeytinyağını servis sırasında ekleyin.`,
+  },
+  'eskisehir-un-helvasi': {
+    tr: `Un helvası, un, yağ ve şekerden ibaret, ama sabır isteyen bir tatlı. Anadolu'nun birçok yerinde olduğu gibi Eskişehir'de de mevlitlerde, taziyelerde ve özel günlerde pişirilip konu komşuya dağıtılır.
+
+Lezzetin tamamı kavurmada saklıdır. Un, tereyağında ağır ağır kavruldukça çiğ kokusunu bırakır, rengi fındığa döner ve mutfağı sıcak bir koku kaplar. Süt helvayı yumuşatır, çam fıstığı ya da ceviz ise arada çıtırlık verir.
+
+Püf noktası: Ateşi yükseltip süreyi kısaltmayın; un bir anda yanar ve acılaşır. Kaşığı tencerenin dibinden hiç ayırmayın. Şerbeti dökerken tencereyi ocaktan alın ve geri durun, karışım sıçrar. Şerbet sıcak olursa helva topaklanmadan toparlanır. Son olarak kapağı kapatıp on dakika demlendirin.`,
+  },
+  'corum-lebleli-corba': {
+    tr: `Leblebi çorbası, Çorum'un en bilinen ürününü çerez tabağından alıp tencereye taşıyor. Kavrulmuş nohut olan leblebi, et suyuyla yumuşayıp ezildiğinde kremsi ve doyurucu bir çorbaya dönüşür.
+
+Nohut çorbasından farkı kokusundadır. Leblebi daha önce kavrulduğu için çorbaya hafif isli, fındığı andıran bir tat verir. Üzerine gezdirilen pul biberli tereyağı ve maydanoz da bu yumuşak tadı canlandırır.
+
+Püf noktası: Tuzsuz ve baharatsız sarı leblebi alın; soslu ya da şekerli leblebi çorbayı bozar. Bir gece suda bekletirseniz çok daha pürüzsüz olur. Blenderdan geçirdikten sonra süzgeçten de geçirebilirsiniz. Sütü eklediğinizde kaynatmayın, yalnızca ısıtın. Çorba bekledikçe koyulaşır, kıvamını sıcak et suyuyla açın.`,
+  },
+  'mersin-tahinli-pide': {
+    tr: `Tahinli pide, tahinle tatlandırılmış mayalı hamurun fırında kat kat kabardığı bir çarşı fırını lezzeti. Mersin usulü bu tarifte şeker yerine pekmez kullanılıyor; tadı daha derin, rengi daha koyu oluyor.
+
+Tahin ve pekmez kış kahvaltılarının tanıdık ikilisi, burada ise hamurun katları arasına saklanıyor. Sabah çayla, öğleden sonra ayranla yenir ve bir dilimi uzun süre tok tutar.
+
+Püf noktası: Tahini kullanmadan önce kavanozunda iyice karıştırın, dibindeki koyu kısım kalırsa harç kuru olur. Tahin-pekmez karışımını ince sürün; kalın sürülürse fırında akar ve tepsiye yapışır. Hamuru rulo yaptıktan sonra on dakika dinlendirirseniz yassıltması kolaylaşır. Pekmez çabuk yandığı için son dakikalarda fırının başından ayrılmayın.`,
+  },
 }
 
 export function getRecipeIntro(recipeId, lang = 'tr') {

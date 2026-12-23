@@ -30182,7 +30182,7 @@ export const RECIPES_DATA = {
       ingredients: [
         { name: 'Dana veya kuzu eti (büyük küp)', amount: '700g' },
         { name: 'Arpacık soğan', amount: '300g' },
-        { name: 'Kırmızı şarap veya Trakya üzüm sirkesi', amount: '200ml' },
+        { name: 'Kırmızı şarap (veya 3 yemek kaşığı üzüm sirkesi)', amount: '200ml' },
         { name: 'Domates salçası', amount: '1 yemek kaşığı' },
         { name: 'Sarımsak', amount: '4 diş' },
         { name: 'Defne yaprağı', amount: '2 adet' },
@@ -41384,7 +41384,7 @@ export const RECIPES_DATA = {
       gradient: ['#065F46', '#10B981'],
       photo: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d',
       ingredients: [
-        { name: 'Çiğ koyun sütü (tam yağlı)', amount: '3 litre' },
+        { name: 'Pastörize koyun sütü (tam yağlı)', amount: '3 litre' },
         { name: 'Peynir mayası (sıvı)', amount: '1 çay kaşığı' },
         { name: 'Keven otu (veya dereotu, çörekotu)', amount: '30g' },
         { name: 'Sirmo (dağ sarımsağı) veya taze sarımsak', amount: '15g' },
