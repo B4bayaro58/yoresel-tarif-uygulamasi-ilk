@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { getPostBySlugServer, formatPostDate } from '@/lib/blogServer'
+import { resolveBlogRecipes } from '@/lib/blogRecipes'
 import { isPreOptimized } from '@/lib/image'
 import BlogStaticContent, { blogPlainText } from '@/components/blog/BlogStaticContent'
 import BlogViewTracker from '@/components/blog/BlogViewTracker'
@@ -39,6 +40,7 @@ export default async function BlogDetailPage({ params }: Props) {
   const { slug } = await params
   const post = await getPostBySlugServer(slug)
   if (!post) notFound()
+  const recipes = await resolveBlogRecipes(post.content)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -83,7 +85,7 @@ export default async function BlogDetailPage({ params }: Props) {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
-        <BlogStaticContent content={post.content} />
+        <BlogStaticContent content={post.content} recipes={recipes} />
         <div className="mt-10 pt-6" style={{ borderTop: '1px solid var(--border)' }}>
           <ShareButtons url={`https://yoreseltarif.com/blog/${post.slug}`} title={post.title} />
         </div>

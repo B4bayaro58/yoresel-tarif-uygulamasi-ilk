@@ -1,8 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { Recipe } from '@/types'
-// @ts-ignore
-import { RECIPES_DATA } from '@shared/recipes'
+import type { BlogRecipe, BlogRecipeMap } from '@/lib/blogRecipes'
 
 // TipTap JSON belgesini sunucuda düz HTML'e çeviren salt-okunur renderer.
 // Herkese açık blog sayfası eskiden salt-okunur bir TipTap editörüyle
@@ -11,9 +9,6 @@ import { RECIPES_DATA } from '@shared/recipes'
 // `extensions.ts`'teki node/mark setinin (BlogEditor ile ortak) karşılığını
 // üretir; yeni bir node eklenirse buraya da eklenmeli (bilinmeyen node'ların
 // sadece çocukları render edilir, içerik kaybolmaz).
-
-const staticRecipes: Recipe[] = (RECIPES_DATA as any).tr || []
-const recipeById = new Map(staticRecipes.map((r) => [String(r.id), r]))
 
 type JSONNode = {
   type?: string
@@ -46,8 +41,8 @@ function renderMarks(text: React.ReactNode, marks: JSONNode['marks'], key: React
   }, text)
 }
 
-function RecipeCard({ recipeId }: { recipeId: string }) {
-  const recipe = recipeById.get(recipeId)
+function RecipeCard({ recipeId, recipe }: { recipeId: string; recipe?: BlogRecipe }) {
+  if (recipe?.hidden) return null
   const thumb = recipe?.photoThumb || recipe?.photo
   return (
     <div className="not-prose my-4" data-recipe-card="">
@@ -74,8 +69,8 @@ function RecipeCard({ recipeId }: { recipeId: string }) {
   )
 }
 
-function RecipeLink({ recipeId }: { recipeId: string }) {
-  const recipe = recipeById.get(recipeId)
+function RecipeLink({ recipeId, recipe }: { recipeId: string; recipe?: BlogRecipe }) {
+  if (recipe?.hidden) return <>{recipe.name}</>
   return (
     <span data-recipe-link="" style={{ display: 'inline-block', verticalAlign: 'middle' }}>
       <Link
@@ -103,8 +98,8 @@ function RecipeLink({ recipeId }: { recipeId: string }) {
   )
 }
 
-function renderNode(node: JSONNode, key: React.Key): React.ReactNode {
-  const children = (node.content || []).map((child, i) => renderNode(child, `${key}-${i}`))
+function renderNode(node: JSONNode, key: React.Key, recipes: BlogRecipeMap): React.ReactNode {
+  const children = (node.content || []).map((child, i) => renderNode(child, `${key}-${i}`, recipes))
   switch (node.type) {
     case 'text': return renderMarks(node.text || '', node.marks, key)
     case 'paragraph': return <p key={key}>{children}</p>
@@ -121,20 +116,20 @@ function renderNode(node: JSONNode, key: React.Key): React.ReactNode {
         // eslint-disable-next-line @next/next/no-img-element
         ? <img key={key} src={node.attrs.src} alt={node.attrs.alt || ''} title={node.attrs.title || undefined} loading="lazy" className="blog-content-image" />
         : null
-    case 'recipeCard': return node.attrs?.recipeId ? <RecipeCard key={key} recipeId={String(node.attrs.recipeId)} /> : null
-    case 'recipeLink': return node.attrs?.recipeId ? <RecipeLink key={key} recipeId={String(node.attrs.recipeId)} /> : null
+    case 'recipeCard': return node.attrs?.recipeId ? <RecipeCard key={key} recipeId={String(node.attrs.recipeId)} recipe={recipes.get(String(node.attrs.recipeId))} /> : null
+    case 'recipeLink': return node.attrs?.recipeId ? <RecipeLink key={key} recipeId={String(node.attrs.recipeId)} recipe={recipes.get(String(node.attrs.recipeId))} /> : null
     default: return <React.Fragment key={key}>{children}</React.Fragment>
   }
 }
 
 // Editörün ürettiği `.blog-content > .ProseMirror > ...` yapısı korunuyor ki
 // globals.css'teki .blog-content kuralları birebir aynı sonucu versin.
-export default function BlogStaticContent({ content }: { content: unknown }) {
+export default function BlogStaticContent({ content, recipes }: { content: unknown; recipes: BlogRecipeMap }) {
   const doc = content as JSONNode | null
   return (
     <div className="blog-content">
       <div className="ProseMirror" style={{ whiteSpace: 'pre-wrap', wordWrap: 'break-word' }}>
-        {(doc?.content || []).map((node, i) => renderNode(node, i))}
+        {(doc?.content || []).map((node, i) => renderNode(node, i, recipes))}
       </div>
     </div>
   )
