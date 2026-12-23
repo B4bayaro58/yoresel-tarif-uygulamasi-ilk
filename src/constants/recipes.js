@@ -41153,7 +41153,7 @@ export const RECIPES_DATA = {
         'Küçük tavada tereyağı eritin; pul biber ve nane ekleyip 30 saniye kavurun',
         'Yağı çorbanın üzerine gezdirin',
         'Kaselere koyup üzerine bir kaşık yoğurt bırakın',
-        'Uşak tarhanası buğday, yoğurt, domates, biber ve nohutla yoğrulup sonbaharda güneşte kurutulur; Ege ile İç Anadolu arasındaki geçiş noktasında bu çorba iki mutfağın da izlerini taşır',
+        'Uşak tarhanası buğday unu, yoğurt, kırmızı biber, soğan, domates ve naneyle yoğrulur; hamuru en az 21 gün mayalandıktan sonra gölgede kurutulur; Ege ile İç Anadolu arasındaki geçiş noktasında bu çorba iki mutfağın da izlerini taşır',
       ],
       servings: 5,
       prepTime: 40,
